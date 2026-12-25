@@ -15,7 +15,6 @@
       tags:
         - apply
   vars:
-    composeflux_oneshot_name: apply
     composeflux_oneshot_command: "{{ 'apply --force' if (composeflux_apply_force | bool) else 'apply' }}"
   tags:
     - never
@@ -28,7 +27,6 @@
       tags:
         - prune
   vars:
-    composeflux_oneshot_name: prune
     composeflux_oneshot_command: prune
   tags:
     - never

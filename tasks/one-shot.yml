@@ -8,7 +8,7 @@
           - composeflux
         state: stopped
 
-    - name: "Run one-shot ComposeFlux {{ composeflux_oneshot_name }}"
+    - name: "Run one-shot ComposeFlux {{ composeflux_oneshot_command }}"
       community.docker.docker_compose_v2_run:
         project_src: "{{ composeflux_deploy_path }}"
         service: composeflux
@@ -27,7 +27,7 @@
     - name: Report ComposeFlux one-shot failure
       ansible.builtin.fail:
         msg: >-
-          ComposeFlux {{ composeflux_oneshot_name }} failed with
+          ComposeFlux {{ composeflux_oneshot_command }} failed with
           rc={{ composeflux_oneshot_result.rc | default('unknown') }}.
           See the stderr output above.
 
