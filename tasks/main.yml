@@ -8,12 +8,26 @@
   tags:
     - deploy
 
-- name: Include sync tasks
+- name: Include one-shot apply tasks
   ansible.builtin.include_tasks:
-    file: sync.yml
+    file: one-shot.yml
     apply:
       tags:
-        - sync
+        - apply
+  vars:
+    composeflux_oneshot_command: "{{ 'apply --force' if (composeflux_apply_force | bool) else 'apply' }}"
   tags:
     - never
-    - sync
+    - apply
+
+- name: Include one-shot prune tasks
+  ansible.builtin.include_tasks:
+    file: one-shot.yml
+    apply:
+      tags:
+        - prune
+  vars:
+    composeflux_oneshot_command: prune
+  tags:
+    - never
+    - prune

@@ -125,13 +125,23 @@ composeflux_image_update_schedule: ""
 # Example: "5m". Empty = disabled.
 composeflux_health_reconcile_interval: ""
 
-# Periodic Docker resource pruning interval (images, volumes, build cache)
-# Set to "0" to disable. Default (ComposeFlux): 24h
+# Periodic Resource Prune interval (unused images, anonymous volumes,
+# networks, build cache; containers are never pruned).
+# Set to "0" to disable periodic pruning; `--tags prune` runs on demand.
+# Default (ComposeFlux): 24h
 composeflux_prune_interval: ""
 
 # Remove orphan containers during deploy
 # Default (ComposeFlux): true
 composeflux_remove_orphans: ""
+
+# ---------------------------------------------------------------------------
+# One-shot Commands
+# ---------------------------------------------------------------------------
+
+# Pass --force to the one-shot `composeflux apply` task (`--tags apply`).
+# Force Sync redeploys every non-suspended stack regardless of Change Impact.
+composeflux_apply_force: false
 
 # ---------------------------------------------------------------------------
 # Logging
