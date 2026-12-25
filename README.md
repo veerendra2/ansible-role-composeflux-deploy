@@ -22,7 +22,10 @@ ansible-galaxy collection install -r requirements.yml
 
 ## Role Variables
 
-See [defaults/main.yml](./defaults/main.yml)
+See [defaults/main.yml](./defaults/main.yml) for all variables.
+
+`composeflux_apply_force` (default `false`) adds `--force` to the `--tags apply` one-shot task.
+`composeflux_prune_interval` controls periodic pruning only; `--tags prune` runs one **Resource Prune** on demand.
 
 ## Example Usage
 
@@ -49,7 +52,9 @@ See [defaults/main.yml](./defaults/main.yml)
         # composeflux_infisical_environment: "prod"
         # composeflux_infisical_project_id: "project-id"
 
-        # Force sync (re-fetch secrets without git changes): --tags sync
+        # Force Sync for `--tags apply`: redeploy every non-suspended stack
+        # regardless of Change Impact
+        # composeflux_apply_force: true
 ```
 
 ## Self-hosted Git hosts
@@ -79,5 +84,16 @@ Verify the host fingerprint out of band before trusting a scanned key.
 | Tag      | Behaviour                                                                                  |
 | -------- | ------------------------------------------------------------------------------------------ |
 | `deploy` | Templates `.env` and `compose.yml`, then deploys or updates the ComposeFlux daemon.         |
-| `sync`   | Forces a one-shot reconciliation **with the daemon stopped**, then starts the daemon again. |
+| `apply`  | Stops ComposeFlux, runs one-shot `composeflux apply` (one **Git Sync**), then starts the daemon again. |
+| `prune`  | Stops ComposeFlux, runs one-shot `composeflux prune` (one **Resource Prune**), then starts the daemon again. |
+
+Set `composeflux_apply_force: true` to pass `--force` to `apply`, performing a **Force Sync** that
+redeploys every non-suspended **Stack** regardless of **Change Impact**. `prune` removes unused
+Docker images, anonymous volumes, networks, and build cache; containers are never pruned.
+
+```bash
+ansible-playbook playbook.yml --tags apply
+ansible-playbook playbook.yml --tags apply -e composeflux_apply_force=true
+ansible-playbook playbook.yml --tags prune
+```
 

@@ -1,35 +1,40 @@
 ---
-- name: Run ComposeFlux sync with the daemon stopped
+- name: Run one-shot ComposeFlux with the daemon stopped
   block:
     - name: Stop ComposeFlux daemon
       community.docker.docker_compose_v2:
         project_src: "{{ composeflux_deploy_path }}"
+        services:
+          - composeflux
         state: stopped
 
-    - name: Run one-shot ComposeFlux sync
+    - name: "Run one-shot ComposeFlux {{ composeflux_oneshot_name }}"
       community.docker.docker_compose_v2_run:
         project_src: "{{ composeflux_deploy_path }}"
         service: composeflux
-        command: sync
+        command: "{{ composeflux_oneshot_command }}"
         cleanup: true
         tty: false
-      register: composeflux_sync_result
+      register: composeflux_oneshot_result
       # The module returns rc without failing when the command exits non-zero.
-      failed_when: composeflux_sync_result.rc != 0
+      failed_when: composeflux_oneshot_result.rc != 0
 
   rescue:
-    - name: Show ComposeFlux sync error output
+    - name: Show ComposeFlux one-shot error output
       ansible.builtin.debug:
-        msg: "{{ composeflux_sync_result.stderr_lines | default([]) }}"
+        msg: "{{ composeflux_oneshot_result.stderr_lines | default([]) }}"
 
-    - name: Report ComposeFlux sync failure
+    - name: Report ComposeFlux one-shot failure
       ansible.builtin.fail:
         msg: >-
-          ComposeFlux sync failed with rc={{ composeflux_sync_result.rc | default('unknown') }}.
+          ComposeFlux {{ composeflux_oneshot_name }} failed with
+          rc={{ composeflux_oneshot_result.rc | default('unknown') }}.
           See the stderr output above.
 
   always:
     - name: Start ComposeFlux daemon
       community.docker.docker_compose_v2:
         project_src: "{{ composeflux_deploy_path }}"
+        services:
+          - composeflux
         state: present
