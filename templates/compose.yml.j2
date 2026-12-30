@@ -1,7 +1,7 @@
 ---
 services:
   composeflux:
-    image: ghcr.io/veerendra2/composeflux:{{ composeflux_version }}
+    image: ghcr.io/veerendra2/composeflux:{{ composeflux_image_tag }}
     container_name: composeflux
     env_file:
       - .env

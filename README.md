@@ -25,7 +25,19 @@ ansible-galaxy collection install -r requirements.yml
 See [defaults/main.yml](./defaults/main.yml) for all variables.
 
 `composeflux_apply_force` (default `false`) adds `--force` to the `--tags apply` one-shot task.
-`composeflux_prune_interval` controls periodic pruning only; `--tags prune` runs one **Resource Prune** on demand.
+`composeflux_resource_prune_interval` controls periodic pruning only; `--tags prune` runs one **Resource Prune** on demand.
+
+### Renamed variables
+
+This release renames several role variables and the ComposeFlux environment variables they emit. Update playbooks and use a ComposeFlux image that supports the new environment variable names.
+
+| Old role variable               | New role variable                       | Emitted environment variable change          |
+| ------------------------------- | --------------------------------------- | -------------------------------------------- |
+| `composeflux_git_interval`      | `composeflux_git_poll_interval`         | `GIT_INTERVAL` → `GIT_POLL_INTERVAL`         |
+| `composeflux_config_file`       | `composeflux_stack_config_file`         | `CONFIG_FILE` → `STACK_CONFIG_FILE`          |
+| `composeflux_prune_interval`    | `composeflux_resource_prune_interval`   | `PRUNE_INTERVAL` → `RESOURCE_PRUNE_INTERVAL` |
+| `composeflux_version`           | `composeflux_image_tag`                 | —                                            |
+| `composeflux_deploy_path`       | `composeflux_install_path`              | —                                            |
 
 ## Example Usage
 

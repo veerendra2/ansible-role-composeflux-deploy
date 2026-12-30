@@ -5,10 +5,10 @@
 
 # ComposeFlux image tag
 # Example: "latest", "v0.1.0"
-composeflux_version: "latest"
+composeflux_image_tag: "latest"
 
 # Path on the server where compose.yml, .env, and deploy key are stored
-composeflux_deploy_path: "/opt/docker/composeflux"
+composeflux_install_path: "/opt/docker/composeflux"
 
 # ---------------------------------------------------------------------------
 # Required
@@ -38,11 +38,11 @@ composeflux_git_branch: ""
 # Git polling interval
 # Default (ComposeFlux): 5m
 # Example: "10m", "1h"
-composeflux_git_interval: ""
+composeflux_git_poll_interval: ""
 
 # Stack config file name inside each stack directory
 # Default (ComposeFlux): stack.yml
-composeflux_config_file: ""
+composeflux_stack_config_file: ""
 
 # ---------------------------------------------------------------------------
 # Deploy Key
@@ -129,7 +129,7 @@ composeflux_health_reconcile_interval: ""
 # networks, build cache; containers are never pruned).
 # Set to "0" to disable periodic pruning; `--tags prune` runs on demand.
 # Default (ComposeFlux): 24h
-composeflux_prune_interval: ""
+composeflux_resource_prune_interval: ""
 
 # Remove orphan containers during deploy
 # Default (ComposeFlux): true

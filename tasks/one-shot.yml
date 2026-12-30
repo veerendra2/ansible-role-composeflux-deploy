@@ -3,14 +3,14 @@
   block:
     - name: Stop ComposeFlux daemon
       community.docker.docker_compose_v2:
-        project_src: "{{ composeflux_deploy_path }}"
+        project_src: "{{ composeflux_install_path }}"
         services:
           - composeflux
         state: stopped
 
     - name: "Run one-shot ComposeFlux {{ composeflux_oneshot_command }}"
       community.docker.docker_compose_v2_run:
-        project_src: "{{ composeflux_deploy_path }}"
+        project_src: "{{ composeflux_install_path }}"
         service: composeflux
         command: "{{ composeflux_oneshot_command }}"
         cleanup: true
@@ -34,7 +34,7 @@
   always:
     - name: Start ComposeFlux daemon
       community.docker.docker_compose_v2:
-        project_src: "{{ composeflux_deploy_path }}"
+        project_src: "{{ composeflux_install_path }}"
         services:
           - composeflux
         state: present
