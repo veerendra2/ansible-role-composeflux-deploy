@@ -5,10 +5,10 @@
 
 # ComposeFlux image tag
 # Example: "latest", "v0.1.0"
-composeflux_version: "latest"
+composeflux_image_tag: "latest"
 
 # Path on the server where compose.yml, .env, and deploy key are stored
-composeflux_deploy_path: "/opt/docker/composeflux"
+composeflux_install_path: "/opt/docker/composeflux"
 
 # ---------------------------------------------------------------------------
 # Required
@@ -42,7 +42,7 @@ composeflux_git_poll_interval: ""
 
 # Stack config file name inside each stack directory
 # Default (ComposeFlux): stack.yml
-composeflux_config_file: ""
+composeflux_stack_config_file: ""
 
 # ---------------------------------------------------------------------------
 # Deploy Key
