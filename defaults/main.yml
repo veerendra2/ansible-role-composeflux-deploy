@@ -38,7 +38,7 @@ composeflux_git_branch: ""
 # Git polling interval
 # Default (ComposeFlux): 5m
 # Example: "10m", "1h"
-composeflux_git_interval: ""
+composeflux_git_poll_interval: ""
 
 # Stack config file name inside each stack directory
 # Default (ComposeFlux): stack.yml
