@@ -129,7 +129,7 @@ composeflux_health_reconcile_interval: ""
 # networks, build cache; containers are never pruned).
 # Set to "0" to disable periodic pruning; `--tags prune` runs on demand.
 # Default (ComposeFlux): 24h
-composeflux_prune_interval: ""
+composeflux_resource_prune_interval: ""
 
 # Remove orphan containers during deploy
 # Default (ComposeFlux): true

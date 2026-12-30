@@ -25,7 +25,7 @@ ansible-galaxy collection install -r requirements.yml
 See [defaults/main.yml](./defaults/main.yml) for all variables.
 
 `composeflux_apply_force` (default `false`) adds `--force` to the `--tags apply` one-shot task.
-`composeflux_prune_interval` controls periodic pruning only; `--tags prune` runs one **Resource Prune** on demand.
+`composeflux_resource_prune_interval` controls periodic pruning only; `--tags prune` runs one **Resource Prune** on demand.
 
 ## Example Usage
 
